@@ -143,6 +143,81 @@ body {
     padding: 0 !important;
 }
 
+/* LANDSCAPE FULL-SCREEN CONTROL */
+.landscape-button {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: 12px;
+    right: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 7px;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font: 600 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+.rotate-hint {
+    display: none;
+    position: absolute;
+    z-index: 19;
+    left: 50%;
+    top: 50%;
+    width: min(85%, 360px);
+    transform: translate(-50%, -50%);
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(0,0,0,.82);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    pointer-events: none;
+}
+
+#playerWrapper:fullscreen,
+#playerWrapper:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    background: #000 !important;
+}
+
+#playerWrapper:fullscreen iframe,
+#playerWrapper:-webkit-full-screen iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#playerWrapper:fullscreen .landscape-button,
+#playerWrapper:-webkit-full-screen .landscape-button {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .landscape-button {
+        display: block;
+    }
+
+    #playerWrapper:fullscreen .rotate-hint,
+    #playerWrapper:-webkit-full-screen .rotate-hint {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+    #playerWrapper:fullscreen .rotate-hint,
+    #playerWrapper:-webkit-full-screen .rotate-hint {
+        display: none;
+    }
+}
+
 .player-placeholder {
     position: absolute;
     inset: 0;
@@ -1014,7 +1089,7 @@ function renderVideos() {
 }
 
 
-/* PLAY VIDEO - FULL RESPONSIVE SIZE */
+/* PLAY VIDEO - RESPONSIVE WITH MOBILE LANDSCAPE FULL SCREEN */
 
 function playVideo(index) {
 
@@ -1034,22 +1109,16 @@ function playVideo(index) {
         "?autoplay=1&rel=0&playsinline=1";
 
     iframe.title = video.title;
-
     iframe.setAttribute("allowfullscreen", "");
-
     iframe.setAttribute(
         "allow",
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     );
-
     iframe.setAttribute(
         "referrerpolicy",
         "strict-origin-when-cross-origin"
     );
-
     iframe.setAttribute("loading", "eager");
-
-    /* FORCE PLAYER SIZE */
 
     iframe.style.setProperty("position", "absolute", "important");
     iframe.style.setProperty("top", "0", "important");
@@ -1067,12 +1136,73 @@ function playVideo(index) {
 
     playerWrapper.appendChild(iframe);
 
+    /* Full-screen landscape button (shown in supported mobile browsers) */
+    const landscapeButton = document.createElement("button");
+    landscapeButton.type = "button";
+    landscapeButton.className = "landscape-button";
+    landscapeButton.textContent = "⛶ Watch Landscape";
+    landscapeButton.setAttribute(
+        "aria-label",
+        "Watch video in full-screen landscape mode"
+    );
+
+    landscapeButton.addEventListener("click", async function () {
+        try {
+            if (!document.fullscreenElement) {
+                if (playerWrapper.requestFullscreen) {
+                    await playerWrapper.requestFullscreen();
+                } else if (playerWrapper.webkitRequestFullscreen) {
+                    playerWrapper.webkitRequestFullscreen();
+                } else {
+                    alert(
+                        "Full-screen mode is not supported by this browser. Tap the YouTube full-screen button and rotate your phone sideways."
+                    );
+                    return;
+                }
+            }
+
+            /* Supported mainly by Android Chrome after entering full screen. */
+            if (screen.orientation && screen.orientation.lock) {
+                try {
+                    await screen.orientation.lock("landscape");
+                } catch (orientationError) {
+                    /* The user can rotate the phone manually if locking is blocked. */
+                }
+            }
+        } catch (error) {
+            alert(
+                "Please use the YouTube full-screen button and rotate your phone sideways."
+            );
+        }
+    });
+
+    playerWrapper.appendChild(landscapeButton);
+
+    /* Helpful fallback message for browsers that cannot lock orientation. */
+    const rotateHint = document.createElement("div");
+    rotateHint.className = "rotate-hint";
+    rotateHint.textContent =
+        "For the best viewing experience, rotate your phone sideways to landscape.";
+    playerWrapper.appendChild(rotateHint);
+
     mainTitle.textContent = video.title;
     mainDescription.textContent = video.description;
 
     renderVideos();
-
 }
+
+
+/* Release the orientation lock when the user exits full screen. */
+document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && screen.orientation &&
+        screen.orientation.unlock) {
+        try {
+            screen.orientation.unlock();
+        } catch (error) {
+            /* Ignore browsers that do not support orientation unlock. */
+        }
+    }
+});
 
 
 /* ADD NEW VIDEO */
