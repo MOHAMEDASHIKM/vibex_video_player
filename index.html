@@ -161,6 +161,7 @@
 
         .categories {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 25px
         }
@@ -286,7 +287,6 @@
                     onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
                 <span class="logo-text" id="logoFallback">VIBEX</span>
             </div>
-            
         </div>
     </header>
 
@@ -295,7 +295,7 @@
             <div class="video-heading">
                 <h1>VIBEX</h1>
                 <p>Pick a song. paste the link enjoy ads free</p>
-                                <p>devepled by Ashik </p>
+                <p>devepled by Ashik </p>
             </div>
 
             <div class="main-video">
@@ -319,6 +319,14 @@
                 </div>
             </div>
 
+            <div class="add-video-box">
+                <h3>Play all songs automatically</h3>
+                <div class="add-video-form">
+                    <input type="password" id="apiKey" placeholder="Paste your YouTube Data API key">
+                    <button id="saveKeyBtn" type="button">Save Key</button>
+                </div>
+            </div>
+
             <div class="gallery-header">
                 <h2>Our Songs</h2>
                 <input type="text" id="searchInput" placeholder="Search songs...">
@@ -326,7 +334,10 @@
 
             <div class="categories">
                 <button class="category-btn active" data-category="all">All Videos</button>
-                <button class="category-btn" data-category="songs">Songs</button>
+                <button class="category-btn" data-category="tamil">Tamil</button>
+                <button class="category-btn" data-category="album">Tamil Album</button>
+                <button class="category-btn" data-category="hindi">Hindi</button>
+                <button class="category-btn" data-category="malayalam">Malayalam</button>
             </div>
 
             <div class="video-grid" id="videoGrid"></div>
@@ -359,10 +370,193 @@
             ["neOasLBWoy0 2qCpY38ompo", "Monica | Coolie", "Upbeat dance track"],
             ["cEWwJxEq9Lg 38fGONkBGvI", "Megham Karukatha | Thiruchitrambalam", "Breezy melody"],
             ["nCNqPgXDYhY NtyrdMgSRKY PSGMUUJH32Y", "Kutti Story | Master", "Feel-good song sung by Vijay"],
-            ["zsFYtBwtHCE xC6frp5aR9g _oniBYO3POQ", "Verithanam | Bigil", "Rousing song sung by Vijay"]
-        ].map(([links, title, description]) => {
+            ["zsFYtBwtHCE xC6frp5aR9g _oniBYO3POQ", "Verithanam | Bigil", "Rousing song sung by Vijay"],
+            ["VU23OPQ1Pmc", "Katchi Sera | Sai Abhyankkar", "Tamil album song", "album"],
+            ["a3Ue-LN5B9U", "Aasa Kooda | Sai Abhyankkar", "Tamil album song", "album"],
+            ["AY3Yea6hBbI", "Hey Minnale | Amaran", "Tamil song", "tamil"],
+            ["RgOEKdA2mlw", "Water Packet | Raayan", "Tamil song", "tamil"],
+            ["IZHGcU0U_W0", "Matta | GOAT", "Tamil song", "tamil"],
+            ["QqEarYb0Uaw", "Whistle Podu | GOAT", "Tamil song", "tamil"],
+            ["Vwa6Py0D-RI", "Nira | Takkar", "Tamil song", "tamil"]
+            ["MrprGCFNPT8", "Apna Bana Le | Bhediya", "Hindi song", "hindi"],
+            ["LHEU3tE_biU", "Chaleya | Jawan", "Hindi song", "hindi"],
+            ["6mr4cYJ7yew", "Kesariya | Brahmastra", "Hindi song", "hindi"],
+            ["hxMNYkLN7tI X-GUlb9iIGo", "Aaj Ki Raat | Stree 2", "Hindi song", "hindi"],
+            ["LK7-_dgAVQE", "Tauba Tauba | Bad Newz", "Hindi song", "hindi"],
+            ["BSJa1UytM8w", "Saiyaara | Saiyaara", "Hindi song", "hindi"],
+            ["GX9x62kFsVU", "Gehra Hua | Dhurandhar", "Hindi song", "hindi"],
+            ["nFgsBxw-zWQ", "Aayi Nai | Stree 2", "Hindi song", "hindi"],
+            ["siDLgxNEbP8", "Dilbar | Satyameva Jayate", "Hindi song", "hindi"],
+            ["_KhQT-LGb-4", "Aankh Marey | Simmba", "Hindi song", "hindi"],
+            ["qFkNATtc3mc", "Ghungroo | War", "Hindi song", "hindi"],
+            ["jFGKJBPFdUA", "Apna Time Aayega | Gully Boy", "Hindi song", "hindi"],
+            ["VOLKJJvfAbg", "Bekhayali | Kabir Singh", "Hindi song", "hindi"],
+            ["AgX2II9si7w", "Tujhe Kitna Chahne Lage | Kabir Singh", "Hindi song", "hindi"],
+            ["MJyKN-8UncM", "Shayad | Love Aaj Kal", "Hindi song", "hindi"],
+            ["gvyUuxdRdR4", "Raataan Lambiyan | Shershaah", "Hindi song", "hindi"],
+            ["V7LwfY5U5WI", "Ranjha | Shershaah", "Hindi song", "hindi"],
+            ["w4ClQO0FFQg", "Param Sundari | Mimi", "Hindi song", "hindi"],
+            ["WjAPDofGg28", "Deva Deva | Brahmastra", "Hindi song", "hindi"],
+            ["huxhqphtDrM", "Besharam Rang | Pathaan", "Hindi song", "hindi"],
+            ["YxWlaYCA8MU", "Jhoome Jo Pathaan | Pathaan", "Hindi song", "hindi"],
+            ["g5WZLO8BAC8", "Tere Vaaste | Zara Hatke Zara Bachke", "Hindi song", "hindi"],
+            ["87JIOAX3njM", "What Jhumka | Rocky Aur Rani", "Hindi song", "hindi"],
+            ["zqGW6x_5N0k", "Arjan Vailly | Animal", "Hindi song", "hindi"],
+            ["zDknxGb00I4", "Satranga | Animal", "Hindi song", "hindi"],
+            ["Etkd-07gnxM", "O Maahi | Dunki", "Hindi song", "hindi"],
+            ["RLzC55ai0eo", "Heeriye | Jasleen Royal", "Hindi song", "hindi"],
+            ["iogLdoSdX54 S1jo8K4kDJc", "Illuminati | Aavesham", "Malayalam song", "malayalam"],
+            ["NjQWctpXU-g", "Darshana | Hridayam", "Malayalam song", "malayalam"],
+            ["DInfmi-YIiw", "Jeevamshamayi | Theevandi", "Malayalam song", "malayalam"],
+            ["ZKhOs_Pc_7s", "Uyiril Thodum | Kumbalangi Nights", "Malayalam song", "malayalam"],
+            ["kAP72G5R4H8", "Cherathukal | Kumbalangi Nights", "Malayalam song", "malayalam"],
+            ["W0fKl43QmIE", "Manikya Malaraya Poovi | Oru Adaar Love", "Malayalam song", "malayalam"],
+            ["R9HJsEv6_1g", "Rathipushpam | Bheeshma Parvam", "Malayalam song", "malayalam"],
+            ["wya5utKP_Po", "Onakka Munthiri | Hridayam", "Malayalam song", "malayalam"],
+            ["TPU5qB1cvGc", "Angu Vaana Konilu | ARM", "Malayalam song", "malayalam"],
+            ["HkvVaj_28C8", "Armadham | Aavesham", "Malayalam song", "malayalam"],
+            ["W6-O00alJUo", "Kuthanthram | Manjummel Boys", "Malayalam song", "malayalam"],
+            ["0SyF0Py-NdI", "Kalapakkaara | King of Kotha", "Malayalam song", "malayalam"],
+            ["IIat8oxEIbE", "Inimel | Shruti Haasan", "Tamil album song", "album"],
+            ["JDYiJGTOFHU", "Moopilla Thamizhe Thaaye | A.R. Rahman", "Tamil album song", "album"],
+            ["2FmBoWfMAkU", "Kannaana Kanney | Viswasam", "Tamil song", "tamil"],
+            ["mzNbJKKJdSw", "Adchithooku | Viswasam", "Tamil song", "tamil"],
+            ["TKeU1bLlAcc", "Ilamai Thirumbudhe | Petta", "Tamil song", "tamil"],
+            ["6LD30ChPsSs", "The Life of Ram | 96", "Tamil song", "tamil"],
+            ["DV7nV9W7y-0", "Chellamma | Doctor", "Tamil song", "tamil"],
+            ["MJmxdlCtFWU", "Two Two Two | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+            ["tFX2UvkQj44", "Dippam Dappam | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+            ["7CajfS_iVQM", "Thaai Kelavi | Thiruchitrambalam", "Tamil song", "tamil"],
+            ["PbRAJGTr5Dc", "Mayakkama Kalakkama | Thiruchitrambalam", "Tamil song", "tamil"],
+            ["8sLS2knUa6Y", "Phir Aur Kya Chahiye | Zara Hatke Zara Bachke", "Hindi song", "hindi"],
+            ["stjZKBhQ3lg", "Zinda Banda | Jawan", "Hindi song", "hindi"],
+            ["yNj7bdtB4e4", "Premalu Telangana Bommalu | Premalu", "Malayalam song", "malayalam"],
+            ["HUAAYwtusLI", "Jaada | Aavesham", "Malayalam song", "malayalam"],
+            ["l0yU-mcCM9I", "Thaniye Mizhikal | Guppy", "Malayalam song", "malayalam"],
+            ["1KpTXAsNpaM", "Kudukku | Love Action Drama", "Malayalam song", "malayalam"],
+            ["Nz6jRNqSLuc", "Kinavu Kondoru | Sudani from Nigeria", "Malayalam song", "malayalam"],
+            ["5RsrErWWf24", "Naan Pizhai | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+            ["7Y6GrgSJnNQ", "Bujji | Jagame Thandhiram", "Tamil song", "tamil"],
+            ["vbApNvaaYbc", "Kaattu Payale | Soorarai Pottru", "Tamil song", "tamil"],
+            ["dzc_y6Wk53Q", "Nee Himamazhayayi | Edakkad Battalion", "Malayalam song", "malayalam"],
+            ["graP-a1MxN4", "Mukkathe Penne | Ennu Ninte Moideen", "Malayalam song", "malayalam"],
+            ["5MFY3LO7r6M", "Rakita Rakita | Jagame Thandhiram", "Tamil song", "tamil"],
+            ["Rgi_mTB7-mA", "Porkanda Singam | Vikram", "Tamil song", "tamil"],
+            ["I-E1S5XlEAY", "Kissa 47 | DD Next Level", "Tamil song", "tamil"],
+            ["Hho8U12gf1Y", "Yennai Izhukkuthadi | Kadhalikka Neramillai", "Tamil song", "tamil"],
+            ["o6Q587fSRNA", "Ami Je Tomar 3.0 | Bhool Bhulaiyaa 3", "Hindi song", "hindi"],
+            // MALAYALAM
+            ["IWOPRFRNj3g", "Parayuvaan | Ishq", "Malayalam song", "malayalam"],
+
+            // ARABIC
+            ["F7K5xF7pt9k", "Aala Shanak | Nancy Ajram", "Arabic song", "arabic"],
+            ["6fCBSQjpH8U", "Ya Tabtab | Nancy Ajram", "Arabic song", "arabic"],
+            ["EgmXTmj62ic", "Tamally Maak | Amr Diab", "Arabic song", "arabic"],
+
+            // TAMIL SONGS
+            ["qP8e7lFdEho", "Othaiyadi Pathayila | Kanaa", "Tamil song", "tamil"],
+            ["2G5eq-Bn7hs", "Team India Vellum | Maidaan", "Tamil song", "tamil"],
+            ["hRoEP0Zfi0U", "Ulagam Oru Naal | Maidaan", "Tamil song", "tamil"],
+            ["r3dhLXJjXUI", "Unarvai Udaikka Mattome | Maidaan", "Tamil song", "tamil"],
+            ["1D_tutO091U", "Uyir Kaadhal | Maidaan", "Tamil song", "tamil"],
+            ["Jyhq0kwaOMU", "Pathikatha Thee | The Goat Life", "Tamil song", "tamil"],
+            ["_AFeq9U08Ew", "Rummy Rummy | Gandhi Talks", "Tamil song", "tamil"],
+
+            // MALAYALAM SONGS
+            ["7WZ5_OIERMg", "Omane | The Goat Life", "Malayalam song", "malayalam"],
+            ["6f2IgZjDJRM", "Jaane Do | Maidaan", "Malayalam song", "malayalam"],
+            ["ByR6VUW_WEs", "Team India Hai Hum | Maidaan", "Malayalam song", "malayalam"],
+            ["U7I-m7W4uGs", "Manam Thakarkkilla | Maidaan", "Malayalam song", "malayalam"],
+            ["_lF4yAODVOg", "Thozhan | Maidaan", "Malayalam song", "malayalam"],
+
+            // HINDI SONGS
+            ["cOZzxbu9KOA", "Ranga Ranga | Maidaan", "Hindi song", "hindi"],
+            ["8hjuVzvDJJ4", "Mirza | Maidaan", "Hindi song", "hindi"],
+            ["-6AWhtDKkHA", "Team India Hain Hum | Maidaan", "Hindi song", "hindi"],
+            ["L-34NnF9JE4", "Yeh Jo Thodi Thodi | Kadhalikka Neramillai", "Hindi song", "hindi"],
+            ["UjsRBBQnzwc", "Lavender Din Hue | Kadhalikka Neramillai", "Hindi song", "hindi"],
+            ["cLBImS-uKLg", "Let's Break Up Yaar | Kadhalikka Neramillai", "Hindi song", "hindi"],
+            ["8E-WNmYujgg", "Muevelo | Kadhalikka Neramillai", "Hindi song", "hindi"],
+            [
+                // TAMIL
+                ["VU23OPQ1Pmc", "Katchi Sera | Sai Abhyankkar", "Tamil album song", "album"],
+                ["a3Ue-LN5B9U", "Aasa Kooda | Sai Abhyankkar", "Tamil album song", "album"],
+                ["AY3Yea6hBbI", "Hey Minnale | Amaran", "Tamil song", "tamil"],
+                ["RgOEKdA2mlw", "Water Packet | Raayan", "Tamil song", "tamil"],
+                ["IZHGcU0U_W0", "Matta | GOAT", "Tamil song", "tamil"],
+                ["QqEarYb0Uaw", "Whistle Podu | GOAT", "Tamil song", "tamil"],
+                ["Vwa6Py0D-RI", "Nira | Takkar", "Tamil song", "tamil"],
+                ["MJmxdlCtFWU", "Two Two Two | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+                ["tFX2UvkQj44", "Dippam Dappam | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+                ["7CajfS_iVQM", "Thaai Kelavi | Thiruchitrambalam", "Tamil song", "tamil"],
+                ["PbRAJGTr5Dc", "Mayakkama Kalakkama | Thiruchitrambalam", "Tamil song", "tamil"],
+                ["TKeU1bLlAcc", "Ilamai Thirumbudhe | Petta", "Tamil song", "tamil"],
+                ["6LD30ChPsSs", "The Life of Ram | 96", "Tamil song", "tamil"],
+                ["DV7nV9W7y-0", "Chellamma | Doctor", "Tamil song", "tamil"],
+                ["5RsrErWWf24", "Naan Pizhai | Kaathuvaakula Rendu Kaadhal", "Tamil song", "tamil"],
+                ["7Y6GrgSJnNQ", "Bujji | Jagame Thandhiram", "Tamil song", "tamil"],
+                ["vbApNvaaYbc", "Kaattu Payale | Soorarai Pottru", "Tamil song", "tamil"],
+                ["5MFY3LO7r6M", "Rakita Rakita | Jagame Thandhiram", "Tamil song", "tamil"],
+                ["Rgi_mTB7-mA", "Porkanda Singam | Vikram", "Tamil song", "tamil"],
+                ["I-E1S5XlEAY", "Kissa 47 | DD Next Level", "Tamil song", "tamil"],
+
+                // MALAYALAM
+                ["DInfmi-YIiw", "Jeevamshamayi | Theevandi", "Malayalam song", "malayalam"],
+                ["ZKhOs_Pc_7s", "Uyiril Thodum | Kumbalangi Nights", "Malayalam song", "malayalam"],
+                ["kAP72G5R4H8", "Cherathukal | Kumbalangi Nights", "Malayalam song", "malayalam"],
+                ["W0fKl43QmIE", "Manikya Malaraya Poovi | Oru Adaar Love", "Malayalam song", "malayalam"],
+                ["R9HJsEv6_1g", "Rathipushpam | Bheeshma Parvam", "Malayalam song", "malayalam"],
+                ["wya5utKP_Po", "Onakka Munthiri | Hridayam", "Malayalam song", "malayalam"],
+                ["TPU5qB1cvGc", "Angu Vaana Konilu | ARM", "Malayalam song", "malayalam"],
+                ["HkvVaj_28C8", "Armadham | Aavesham", "Malayalam song", "malayalam"],
+                ["W6-O00alJUo", "Kuthanthram | Manjummel Boys", "Malayalam song", "malayalam"],
+                ["0SyF0Py-NdI", "Kalapakkaara | King of Kotha", "Malayalam song", "malayalam"],
+                ["yNj7bdtB4e4", "Telangana Bommalu | Premalu", "Malayalam song", "malayalam"],
+                ["HUAAYwtusLI", "Jaada | Aavesham", "Malayalam song", "malayalam"],
+                ["l0yU-mcCM9I", "Thaniye Mizhikal | Guppy", "Malayalam song", "malayalam"],
+                ["1KpTXAsNpaM", "Kudukku | Love Action Drama", "Malayalam song", "malayalam"],
+                ["Nz6jRNqSLuc", "Kinavu Kondoru | Sudani from Nigeria", "Malayalam song", "malayalam"],
+                ["dzc_y6Wk53Q", "Nee Himamazhayayi | Edakkad Battalion", "Malayalam song", "malayalam"],
+                ["graP-a1MxN4", "Mukkathe Penne | Ennu Ninte Moideen", "Malayalam song", "malayalam"],
+
+                // HINDI
+                ["MrprGCFNPT8", "Apna Bana Le | Bhediya", "Hindi song", "hindi"],
+                ["LHEU3tE_biU", "Chaleya | Jawan", "Hindi song", "hindi"],
+                ["6mr4cYJ7yew", "Kesariya | Brahmastra", "Hindi song", "hindi"],
+                ["LK7-_dgAVQE", "Tauba Tauba | Bad Newz", "Hindi song", "hindi"],
+                ["BSJa1UytM8w", "Saiyaara | Saiyaara", "Hindi song", "hindi"],
+                ["GX9x62kFsVU", "Gehra Hua | Dhurandhar", "Hindi song", "hindi"],
+                ["nFgsBxw-zWQ", "Aayi Nai | Stree 2", "Hindi song", "hindi"],
+                ["siDLgxNEbP8", "Dilbar | Satyameva Jayate", "Hindi song", "hindi"],
+                ["_KhQT-LGb-4", "Aankh Marey | Simmba", "Hindi song", "hindi"],
+                ["qFkNATtc3mc", "Ghungroo | War", "Hindi song", "hindi"],
+                ["jFGKJBPFdUA", "Apna Time Aayega | Gully Boy", "Hindi song", "hindi"],
+                ["AgX2II9si7w", "Tujhe Kitna Chahne Lage | Kabir Singh", "Hindi song", "hindi"],
+                ["MJyKN-8UncM", "Shayad | Love Aaj Kal", "Hindi song", "hindi"],
+                ["gvyUuxdRdR4", "Raataan Lambiyan | Shershaah", "Hindi song", "hindi"],
+                ["V7LwfY5U5WI", "Ranjha | Shershaah", "Hindi song", "hindi"],
+                ["w4ClQO0FFQg", "Param Sundari | Mimi", "Hindi song", "hindi"],
+                ["WjAPDofGg28", "Deva Deva | Brahmastra", "Hindi song", "hindi"],
+                ["huxhqphtDrM", "Besharam Rang | Pathaan", "Hindi song", "hindi"],
+                ["YxWlaYCA8MU", "Jhoome Jo Pathaan | Pathaan", "Hindi song", "hindi"],
+                ["g5WZLO8BAC8", "Tere Vaaste | Zara Hatke Zara Bachke", "Hindi song", "hindi"],
+                ["87JIOAX3njM", "What Jhumka | Rocky Aur Rani", "Hindi song", "hindi"],
+                ["zqGW6x_5N0k", "Arjan Vailly | Animal", "Hindi song", "hindi"],
+                ["zDknxGb00I4", "Satranga | Animal", "Hindi song", "hindi"],
+                ["Etkd-07gnxM", "O Maahi | Dunki", "Hindi song", "hindi"],
+                ["RLzC55ai0eo", "Heeriye | Jasleen Royal", "Hindi song", "hindi"],
+                ["8sLS2knUa6Y", "Phir Aur Kya Chahiye | Zara Hatke Zara Bachke", "Hindi song", "hindi"],
+                ["stjZKBhQ3lg", "Zinda Banda | Jawan", "Hindi song", "hindi"],
+                ["o6Q587fSRNA", "Ami Je Tomar 3.0 | Bhool Bhulaiyaa 3", "Hindi song", "hindi"],
+
+                // ARABIC
+                ["EgmXTmj62ic", "Tamally Maak | Amr Diab", "Arabic song", "arabic"],
+                ["F7K5xF7pt9k", "Aala Shanak | Nancy Ajram", "Arabic song", "arabic"],
+                ["6fCBSQjpH8U", "Ya Tabtab | Nancy Ajram", "Arabic song", "arabic"]
+            ]
+        ].map(([links, title, description, category = "tamil"]) => {
             const ids = links.split(" ").map(x => getVideoId(x)).filter(Boolean);
-            return { ids, id: ids[0] || "", title, description, category: "songs" };
+            return { ids, id: ids[0] || "", title, description, category };
         });
 
         let currentIndex = -1, activeCategory = "all", searchText = "";
@@ -394,22 +588,62 @@
                     img.alt = video.title;
                     card.firstChild.appendChild(img);
                 } else {
-                    card.firstChild.textContent = "Link needed";
+                    card.firstChild.textContent = "Tap to play";
                 }
                 card.querySelector("h3").textContent = video.title;
                 card.querySelector("p").textContent = video.description;
-                card.onclick = () => video.id ? playVideo(index) : alert("Add this song's YouTube link in the code.");
+                card.onclick = () => { pending = null; playVideo(index); };
                 grid.appendChild(card);
             });
             $("noResults").style.display = shown ? "none" : "block";
         }
 
+        /* Songs without a link: search YouTube, then paste the link in the box */
+        let pending = null;
+        function findLink(video) {
+            pending = video;
+            $("status").textContent = "Copy a YouTube link for " + video.title + ", paste it in the box and press Add Song.";
+            window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(video.title + " video song"), "_blank");
+            $("youtubeUrl").scrollIntoView({ block: "center" });
+        }
+
+        function saveLink(title, id) {
+            try {
+                const saved = JSON.parse(localStorage.getItem("vibexLinks") || "{}");
+                saved[title] = id;
+                localStorage.setItem("vibexLinks", JSON.stringify(saved));
+            } catch { }
+        }
+
+        const apiKey = () => { try { return localStorage.getItem("vibexKey") || ""; } catch { return ""; } };
+
+        /* Find an embeddable video for a song with no link (100 searches a day) */
+        async function searchSong(video) {
+            $("status").textContent = "Finding " + video.title + "...";
+            try {
+                const res = await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=3&q=" +
+                    encodeURIComponent(video.title + " official video song") + "&key=" + encodeURIComponent(apiKey()));
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error.message);
+                video.ids = data.items.map(item => item.id.videoId);
+                if (!video.ids.length) throw new Error("No video found");
+                video.id = video.ids[0];
+                saveLink(video.title, video.id);
+                $("status").textContent = "";
+                if (videos[currentIndex] === video) playVideo(currentIndex);
+            } catch (error) {
+                $("status").textContent = "Search failed: " + error.message.replace(/<[^>]*>/g, "");
+            }
+        }
+
         function playVideo(index) {
-            currentIndex = index;
             const video = videos[index];
+            if (!video.id && !apiKey()) return findLink(video);
+            currentIndex = index;
             $("mainTitle").textContent = video.title;
             $("mainDescription").textContent = video.description;
             renderVideos();
+            if (!video.id) return searchSong(video);
             if (!apiReady) return;               // plays when the API finishes loading
             if (player) {
                 if (player.loadVideoById) player.loadVideoById(video.id);
@@ -456,7 +690,7 @@
             let i = currentIndex < 0 ? (direction > 0 ? -1 : 0) : currentIndex;
             for (let n = 0; n < videos.length; n++) {
                 i = (i + direction + videos.length) % videos.length;
-                if (videos[i].id) return playVideo(i);
+                if (videos[i].id || apiKey()) return playVideo(i);
             }
         }
 
@@ -469,6 +703,17 @@
             const id = getVideoId($("youtubeUrl").value.trim());
             if (!id) return alert("Please enter a valid YouTube URL.");
             if (videos.some(v => v.ids.includes(id))) return alert("This song is already added.");
+            if (pending) {
+                const song = pending;
+                pending = null;
+                song.ids = [id];
+                song.id = id;
+                saveLink(song.title, id);
+                videos.splice(videos.indexOf(song), 1);
+                videos.unshift(song);
+                $("youtubeUrl").value = $("status").textContent = "";
+                return playVideo(0);
+            }
             $("addVideoBtn").disabled = true;
             try {
                 const res = await fetch("https://www.youtube.com/oembed?format=json&url=" +
@@ -485,6 +730,13 @@
             }
         }
 
+        $("saveKeyBtn").onclick = () => {
+            const key = $("apiKey").value.trim();
+            if (!key) return alert("Please paste your API key.");
+            try { localStorage.setItem("vibexKey", key); } catch { return alert("This browser cannot save the key."); }
+            $("apiKey").value = "";
+            alert("Key saved. Tap any song to play it.");
+        };
         $("addVideoBtn").onclick = addVideo;
         $("youtubeUrl").onkeydown = e => { if (e.key === "Enter") addVideo(); };
         $("searchInput").oninput = e => { searchText = e.target.value.toLowerCase().trim(); renderVideos(); };
@@ -498,6 +750,10 @@
             };
         });
 
+        try {
+            const saved = JSON.parse(localStorage.getItem("vibexLinks") || "{}");
+            videos.forEach(v => { if (!v.id && saved[v.title]) { v.id = saved[v.title]; v.ids = [v.id]; } });
+        } catch { }
         renderVideos();
         if (location.protocol === "file:") {
             $("status").textContent = "YouTube often blocks playback when this file is opened directly. Run it with VS Code Live Server or upload it to your website.";
